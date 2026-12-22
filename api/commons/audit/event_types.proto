@@ -310,4 +310,8 @@ enum EventType {
   EVENT_TYPE_P3_AMQP_CALL_RESULT_EVENT = 1500;
   // Agent response event
   EVENT_TYPE_P3_AMQP_AGENT_RESPONSE_EVENT = 1501;
+
+  // Agent Assist Events
+  // supervisor alert raised during a call
+  AGENT_ASSIST_ALERT_EVENT = 1600;
 }

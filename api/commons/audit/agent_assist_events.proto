@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package api.commons.audit;
+
+// AgentAssistAlertEvent - a supervisor alert raised during a call; never carries speech
+message AgentAssistAlertEvent {
+  // Where the alert came from
+  enum TriggerKind {
+    TRIGGER_KIND_UNSPECIFIED = 0;
+    TRIGGER_KIND_PHRASE = 1;
+    TRIGGER_KIND_PROFANITY = 2;
+    TRIGGER_KIND_RECOMMENDED_RESPONSE = 3;
+  }
+  // Who was speaking
+  enum Participant {
+    PARTICIPANT_UNSPECIFIED = 0;
+    PARTICIPANT_AGENT = 1;
+    PARTICIPANT_CUSTOMER = 2;
+  }
+  string alert_id = 1; // stable id of the alert in agent-assist
+  string recipient_user_id = 2; // the one recipient, empty when Notify picks them
+  string notification_id = 3; // the rule
+  int32 notification_revision = 4;
+  string notification_title = 5;
+  string playbook_id = 6;
+  TriggerKind trigger_kind = 7;
+  Participant participant = 8;
+  int32 call_type = 9; // tcn.type.CallType number
+  int64 call_sid = 10;
+  string agent_user_id = 11;
+  int64 match_offset_ms = 12; // from the start of the call
+  bool content_withheld = 13;
+  string review_reference = 14; // regions/{region}/orgs/{org}/callAlerts/{alert_id}
+  string review_url = 15; // empty until a review page exists
+}
