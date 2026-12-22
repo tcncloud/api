@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package api.commons.audit;
 
+import "api/commons/audit/agent_assist_events.proto";
 import "api/commons/audit/agent_training_events.proto";
 import "api/commons/audit/asm_events.proto";
 import "api/commons/audit/billing_events.proto";
@@ -302,5 +303,8 @@ message AuditEvent {
     // P3 AMQP Events class 1500
     P3AMQPCallResultEvent p3_amqp_call_result_event = 1500;
     P3AMQPAgentResponseEvent p3_amqp_agent_response_event = 1501;
+
+    // Agent Assist Events class 1600
+    AgentAssistAlertEvent agent_assist_alert_event = 1600;
   }
 }
