@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package api.commons.audit;
 
+import "google/protobuf/timestamp.proto";
+
 // AgentAssistAlertEvent - a supervisor alert raised during a call; never carries speech
 message AgentAssistAlertEvent {
   // Where the alert came from
@@ -32,4 +34,39 @@ message AgentAssistAlertEvent {
   bool content_withheld = 13;
   string review_reference = 14; // regions/{region}/orgs/{org}/callAlerts/{alert_id}
   string review_url = 15; // empty until a review page exists
+}
+
+// AgentAssistCallPlaybookResultEvent - how an agent did against the playbook of a call, sent once their part of it ended
+// and again when the result changes; never carries speech
+message AgentAssistCallPlaybookResultEvent {
+  // Why a final result is not complete
+  enum IncompleteReason {
+    INCOMPLETE_REASON_UNSPECIFIED = 0; // complete, or not final yet
+    INCOMPLETE_REASON_TRANSCRIPT_UNAVAILABLE = 1;
+    INCOMPLETE_REASON_END_EVENT_MISSING = 2;
+    INCOMPLETE_REASON_CHECKS_UNFINISHED = 3;
+    INCOMPLETE_REASON_TRANSCRIPT_GAPS = 4;
+  }
+  // Whether a supervisor reviewed the result
+  enum ReviewState {
+    REVIEW_STATE_UNSPECIFIED = 0;
+    REVIEW_STATE_NEEDS_REVIEW = 1;
+    REVIEW_STATE_REVIEWED = 2;
+  }
+  int32 call_type = 1; // tcn.type.CallType number
+  int64 call_sid = 2;
+  int64 agent_sid = 3; // with the org and the call, names the result
+  string agent_user_id = 4; // empty when not known
+  int32 revision = 5; // grows with each change of the result, not always by one: the highest is the newest
+  string playbook_id = 6;
+  string playbook_title = 7;
+  int32 step_count = 8;
+  int32 said_step_count = 9;
+  int32 completion_percent = 10; // of the steps, those the agent said, 0 to 100
+  bool finalized = 11; // the counts change only if the agent joins the call again
+  IncompleteReason incomplete_reason = 12;
+  google.protobuf.Timestamp end_time = 13; // when the agent left the call
+  ReviewState review_state = 14;
+  string reviewer_user_id = 15; // empty until reviewed
+  google.protobuf.Timestamp review_time = 16; // unset until reviewed
 }

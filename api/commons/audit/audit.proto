@@ -306,5 +306,6 @@ message AuditEvent {
 
     // Agent Assist Events class 1600
     AgentAssistAlertEvent agent_assist_alert_event = 1600;
+    AgentAssistCallPlaybookResultEvent agent_assist_call_playbook_result_event = 1601;
   }
 }
