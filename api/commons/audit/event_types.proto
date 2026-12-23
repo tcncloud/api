@@ -314,4 +314,6 @@ enum EventType {
   // Agent Assist Events
   // supervisor alert raised during a call
   AGENT_ASSIST_ALERT_EVENT = 1600;
+  // an agent's playbook result on a call that ended, and each later change of it
+  EVENT_TYPE_AGENT_ASSIST_CALL_PLAYBOOK_RESULT_EVENT = 1601;
 }
