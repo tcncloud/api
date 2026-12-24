@@ -7,7 +7,7 @@ include:
 breaking_changes:
   except: &abstrakt-redo
     - abstrakt/redo
-    - 307-add-the-playbook-result-event
+    - 483-name-the-agent-in-the-alert-event
 
 generate:
   except: *abstrakt-redo
