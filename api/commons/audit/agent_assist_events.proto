@@ -34,6 +34,7 @@ message AgentAssistAlertEvent {
   bool content_withheld = 13;
   string review_reference = 14; // regions/{region}/orgs/{org}/callAlerts/{alert_id}
   string review_url = 15; // empty until a review page exists
+  string agent_name = 16; // the name people see, empty when not known
 }
 
 // AgentAssistCallPlaybookResultEvent - how an agent did against the playbook of a call, sent once their part of it ended
