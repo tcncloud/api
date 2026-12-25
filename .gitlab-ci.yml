@@ -2,12 +2,3 @@ include:
   - project: "tcnpublic/api-ci"
     ref: master
     file: api-gitlab-ci.yml
-
-# These jobs fail on the current CI image; skipped on the abstrakt/redo branches only.
-breaking_changes:
-  except: &abstrakt-redo
-    - abstrakt/redo
-    - 483-name-the-agent-in-the-alert-event
-
-generate:
-  except: *abstrakt-redo

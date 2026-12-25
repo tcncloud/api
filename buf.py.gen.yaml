@@ -4,7 +4,7 @@ managed:
 plugins:
   - remote: buf.build/grpc/python:v1.54.1
     out: pytcnapi
-  - remote: buf.build/protocolbuffers/python
+  - remote: buf.build/protocolbuffers/python:v34.1
     out: pytcnapi
-  - remote: buf.build/protocolbuffers/pyi
+  - remote: buf.build/protocolbuffers/pyi:v34.1
     out: pytcnapi
