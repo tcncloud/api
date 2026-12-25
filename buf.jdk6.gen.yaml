@@ -16,6 +16,6 @@ plugins:
     out: tcnapi-jdk6/src/main/java
 inputs:
   - directory: .
-  - module: buf.build/protocolbuffers/wellknowntypes
+  - module: buf.build/protocolbuffers/wellknowntypes:v34.1
   - module: buf.build/googleapis/googleapis
 
